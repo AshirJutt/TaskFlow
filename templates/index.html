@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main id="main-content" class="page-enter">
+    <section class="hero-section">
+        <div class="hero-copy">
+            <p class="eyebrow">Modern Task Workspace</p>
+            <h2>Plan clearly, move faster, and keep your day in flow.</h2>
+            <p class="hero-text">
+                A simple task manager focused on professional UI quality, smooth motion, and thoughtful details.
+            </p>
+        </div>
+        <div class="hero-panel" aria-label="Task summary panel">
+            <article class="summary-card accent-card">
+                <p>Total Tasks</p>
+                <strong id="stat-total">{{ stats.total }}</strong>
+                <span>Everything currently in your workspace</span>
+            </article>
+            <article class="summary-card">
+                <p>Active</p>
+                <strong id="stat-active">{{ stats.active }}</strong>
+                <span>Items ready for action</span>
+            </article>
+            <article class="summary-card">
+                <p>Completed</p>
+                <strong id="stat-completed">{{ stats.completed }}</strong>
+                <span>Finished and archived</span>
+            </article>
+            <article class="summary-card">
+                <p>High Priority</p>
+                <strong id="stat-priority">{{ stats.high_priority }}</strong>
+                <span>Urgent work still open</span>
+            </article>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">{% if active_page == "completed" %}Completed Archive{% else %}Active Workspace{% endif %}</p>
+                <h3>{% if active_page == "completed" %}Finished tasks{% else %}Your task board{% endif %}</h3>
+            </div>
+            <div class="section-actions">
+                <button class="secondary-button" id="refresh-button" type="button">Refresh</button>
+            </div>
+        </div>
+
+        <div class="task-list" id="task-list" aria-live="polite" aria-busy="true"></div>
+    </section>
+</main>
+{% endblock %}
